@@ -1,0 +1,106 @@
+# Communication Configuration
+
+# MQTT Settings
+mqtt:
+  broker: "localhost"
+  port: 1883
+  topic: "vehicle/telemetry"
+  qos: 1
+  keepalive: 60
+  client_id: "vehicle_ai_client"
+  
+  # Security
+  username: null
+  password: null
+  use_tls: false
+  ca_cert: null
+  client_cert: null
+  client_key: null
+
+# WebSocket Settings
+websocket:
+  host: "localhost"
+  port: 8765
+  path: "/ws"
+  
+  # Security
+  use_ssl: false
+  cert_file: null
+  key_file: null
+
+# Kafka Settings (Optional)
+kafka:
+  enabled: false
+  bootstrap_servers: ["localhost:9092"]
+  topic: "vehicle-telemetry"
+  group_id: "vehicle_ai_group"
+  
+  # Security
+  security_protocol: "PLAINTEXT"
+  sasl_mechanism: null
+  sasl_username: null
+  sasl_password: null
+
+# OPC-UA Settings (Optional)
+opcua:
+  enabled: false
+  endpoint_url: "opc.tcp://localhost:4840"
+  namespace: "vehicle_ai"
+  
+  # Security
+  security_mode: "None"
+  security_policy: "None"
+  username: null
+  password: null
+
+# Data Streaming Settings
+streaming:
+  buffer_size: 1000
+  batch_size: 32
+  flush_interval: 1.0  # seconds
+  max_retries: 3
+  retry_delay: 1.0  # seconds
+  
+  # Backpressure handling
+  backpressure_threshold: 0.8
+  drop_oldest: true
+  
+  # Data validation
+  validate_schema: true
+  schema_file: "schemas/telemetry_schema.json"
+
+# Network Settings
+network:
+  timeout: 30.0  # seconds
+  max_connections: 100
+  keepalive: true
+  
+  # Retry policy
+  max_retries: 3
+  retry_delay: 1.0
+  exponential_backoff: true
+  
+  # Connection pooling
+  pool_size: 10
+  pool_timeout: 5.0
+
+# Monitoring and Logging
+monitoring:
+  enabled: true
+  metrics_interval: 60.0  # seconds
+  
+  # Metrics to collect
+  metrics:
+    - "message_count"
+    - "message_rate"
+    - "latency_p50"
+    - "latency_p95"
+    - "latency_p99"
+    - "error_rate"
+    - "connection_status"
+  
+  # Logging
+  log_level: "INFO"
+  log_file: "logs/communication.log"
+  max_log_size: "10MB"
+  backup_count: 5

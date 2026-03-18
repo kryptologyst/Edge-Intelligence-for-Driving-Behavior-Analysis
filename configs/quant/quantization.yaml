@@ -1,0 +1,78 @@
+# Quantization Configuration
+
+# Post-Training Quantization (PTQ)
+ptq:
+  calibration_samples: 100
+  calibration_method: "minmax"  # minmax, percentile, kl_divergence
+  per_channel: false
+  symmetric: true
+  narrow_range: false
+
+# Quantization-Aware Training (QAT)
+qat:
+  epochs: 10
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  quantization_schedule: "linear"  # linear, cosine, exponential
+  
+# Dynamic Quantization
+dynamic:
+  enabled: true
+  dtype: "qint8"  # qint8, qint32
+  observers: ["minmax", "moving_average"]
+
+# Static Quantization
+static:
+  enabled: true
+  dtype: "qint8"
+  observers: ["minmax", "moving_average"]
+  calibration_dataset_size: 1000
+  
+# Quantization Schemes
+schemes:
+  # Per-tensor quantization
+  per_tensor:
+    weight_qscheme: "per_tensor_symmetric"
+    activation_qscheme: "per_tensor_symmetric"
+    
+  # Per-channel quantization
+  per_channel:
+    weight_qscheme: "per_channel_symmetric"
+    activation_qscheme: "per_tensor_symmetric"
+
+# Quantization Bits
+bits:
+  int8:
+    weight_bits: 8
+    activation_bits: 8
+    
+  int4:
+    weight_bits: 4
+    activation_bits: 8
+    
+  mixed:
+    weight_bits: 8
+    activation_bits: 16
+
+# Calibration Methods
+calibration:
+  methods:
+    - name: "minmax"
+      description: "Min-max calibration"
+      
+    - name: "percentile"
+      description: "Percentile-based calibration"
+      percentile: 99.9
+      
+    - name: "kl_divergence"
+      description: "KL divergence calibration"
+      bins: 2048
+      
+# Quantization Error Analysis
+error_analysis:
+  enabled: true
+  metrics:
+    - "mse"
+    - "mae"
+    - "cosine_similarity"
+  threshold: 0.01

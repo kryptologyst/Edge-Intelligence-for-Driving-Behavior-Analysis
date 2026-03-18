@@ -1,0 +1,65 @@
+# Training Configuration
+
+# Model settings
+model:
+  input_dim: 4
+  hidden_dims: [32, 16]
+  dropout_rate: 0.2
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+  early_stopping_patience: 10
+  validation_split: 0.2
+  
+  # Compression settings
+  pruning_sparsity: 0.3
+  quantization_bits: 8
+  distillation_temperature: 3.0
+
+# Data settings
+data:
+  n_samples: 1000
+  n_vehicles: 10
+  aggressive_ratio: 0.3
+  buffer_size: 1000
+  window_size: 5
+  sampling_rate_hz: 10.0
+  
+  # Data augmentation
+  noise_std: 0.1
+  dropout_prob: 0.05
+
+# Communication settings
+communication:
+  mqtt_broker: "localhost"
+  mqtt_port: 1883
+  mqtt_topic: "vehicle/telemetry"
+  mqtt_qos: 1
+  
+  websocket_host: "localhost"
+  websocket_port: 8765
+  
+  # Security
+  use_tls: false
+  auth_token: null
+
+# Training settings
+training:
+  seed: 42
+  log_level: "INFO"
+  save_checkpoints: true
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+
+# Evaluation settings
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1", "latency", "memory"]
+  test_size: 0.2
+  cross_validation_folds: 5
+
+# Deployment settings
+deployment:
+  export_formats: ["onnx", "tflite", "coreml"]
+  optimization_level: "O2"
+  enable_pruning: true
+  enable_quantization: true
